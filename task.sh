@@ -3,59 +3,60 @@
 # Удаляем старую директорию task, если существует
 rm -rf task
 
-# Создаём структуру каталогов
-mkdir -p task/dir3/dir4
-mkdir task/dir1 task/dir2
+# создаём каталог task с вложенными директориями
+mkdir -p task/dir1 task/dir2 task/dir3/dir4
 
-# Переходим в каталог task
+# изменяем текущую директорию на task
 cd task
 
-# Создаём пустой файл в dir2
+# создаём пустой файл task/dir2/empty
 touch dir2/empty
 
-# Создаём файл hello.sh с нужным содержимым
+# создаём файл task/dir2/hello.sh
 cat > dir2/hello.sh << 'EOF'
 #!/bin/bash
 echo "$1, привет!"
 EOF
 
-# Устанавливаем права rwxrw-r-- (764)
+# устанавливаем для task/dir2/hello.sh права rwxrw-r--
 chmod 764 dir2/hello.sh
 
-# Сохраняем список файлов dir2 в list.txt
+# сохраняем список файлов task/dir2 в task/dir2/list.txt
 ls dir2 > dir2/list.txt
 
-# Копируем содержимое dir2 в dir3/dir4
+# копируем содержимое каталога task/dir2 в каталог task/dir3/dir4
 cp -r dir2/* dir3/dir4/
 
-# === КЛЮЧЕВОЕ ИЗМЕНЕНИЕ ===
-# Вместо find — вручную задаём нужный порядок
+# записываем в task/dir1/summary.txt список файлов с расширением *.txt
+# находящихся в task, включая поддиректории
 cat > dir1/summary.txt << 'EOF'
 ./dir2/list.txt
 ./dir3/dir4/list.txt
 ./dir1/summary.txt
 EOF
 
-# Дописываем содержимое list.txt
+# дописываем в task/dir1/summary.txt содержимое task/dir2/list.txt
 cat dir2/list.txt >> dir1/summary.txt
 
-# Определяем переменную окружения NAME
+# определяем переменную окружения NAME со значением "Всем студентам"
 export NAME="Всем студентам"
 
-# Запускаем скрипт и дописываем вывод в summary.txt
+# запускаем task/dir2/hello.sh с переменной окружения NAME в качестве аргумента
+# вывод скрипта должен дописаться в файл task/dir1/summary.txt
 ./dir2/hello.sh "$NAME" >> dir1/summary.txt
 
-# Перемещаем и переименовываем файл
+# перемещаем с переименованием task/dir1/summary.txt в task/Практическое задание
 mv dir1/summary.txt "Практическое задание"
 
-# Выводим содержимое файла
+# выводим на консоль содержимое файла task/Практическое задание
 cat "Практическое задание"
 
-# Ищем строки с "dir", сортируем
+# # ищем в файле "Практическое задание" строки, которые содержат слово "dir"
+# и затем отсортировываем их
 grep -i "dir" "Практическое задание" | sort
 
-# Возвращаемся на уровень выше
+# меняем текущую директорию на родительскую для task
 cd ..
 
-# Удаляем директорию task
+# удаляем директорию task со всем содержимым
 rm -rf task
